@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One thing at a time</title>
+<meta name="claude:search" content="A personal execution console for a 2027 business plan, built for an ADHD brain. It shows exactly one instruction at full size for today, a 45-minute session timer, tick marks for the current phase, and a countdown to the next decision gate. The rest of the year sits sealed below as locked phase slabs that only open when a gate is cleared, plus break-glass cards for Ramadan, illness and motivation collapse. Looks like a shipping manifest or port document: bone paper, ink, deep green, one amber action colour.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a shipping manifest. One instruction at full page width, everything
+   else sealed underneath on a single vertical rail of port stamps. */
+:root{
+  --bg:#F5F4F0;
+  --surface:#FFFFFF;
+  --line:#DEDCD4;
+  --text:#131311;
+  --dim:#47463F;
+  --faint:#86847A;
+  --structure:#0A4D34;
+  --structure-soft:#E3EDE7;
+  --action:#B85C00;
+  --action-soft:#F7EADC;
+  --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:6px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1411;
+    --surface:#161E1A;
+    --line:#2A3630;
+    --text:#ECEBE6;
+    --dim:#A8B2AC;
+    --faint:#6F7A74;
+    --structure:#49A37C;
+    --structure-soft:#17291F;
+    --action:#E09348;
+    --action-soft:#2A1E12;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1411;
+  --surface:#161E1A;
+  --line:#2A3630;
+  --text:#ECEBE6;
+  --dim:#A8B2AC;
+  --faint:#6F7A74;
+  --structure:#49A37C;
+  --structure-soft:#17291F;
+  --action:#E09348;
+  --action-soft:#2A1E12;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:var(--sans);font-size:16px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px 72px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+h1,h2,h3{text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--action);outline-offset:2px}
+
+/* ---------- masthead ---------- */
+.masthead{
+  display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;
+  padding:18px 0 14px;border-bottom:1px solid var(--line);
+}
+.masthead .mark{
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--structure);font-weight:600;
+}
+.masthead .meta{
+  font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);
+  margin-left:auto;display:flex;gap:18px;flex-wrap:wrap;
+}
+
+/* ---------- the one thing ---------- */
+.now{padding:56px 0 40px;border-bottom:1px solid var(--line)}
+.eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--action);font-weight:600;margin-bottom:22px;display:flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--action);display:block}
+#headline{
+  font-size:clamp(2.6rem,9vw,5.4rem);line-height:.98;font-weight:600;letter-spacing:-.035em;
+  margin:0 0 20px;max-width:16ch;
+}
+#subline{font-size:clamp(1rem,2.2vw,1.2rem);color:var(--dim);max-width:54ch;margin:0}
+
+.nowgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end;margin-top:40px}
+@media (max-width:760px){.nowgrid{grid-template-columns:1fr;gap:28px;align-items:start}}
+
+/* ticks */
+.ticks{display:flex;gap:10px;flex-wrap:wrap}
+.tick{
+  width:62px;height:62px;border:1.5px solid var(--line);border-radius:var(--r);
+  background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;transition:background .12s,border-color .12s,transform .12s;padding:0;
+}
+.tick:hover{border-color:var(--structure);transform:translateY(-1px)}
+.tick .n{font-family:var(--mono);font-size:15px;font-weight:500;color:var(--faint)}
+.tick .lbl{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.tick[aria-pressed="true"]{background:var(--structure);border-color:var(--structure)}
+.tick[aria-pressed="true"] .n,.tick[aria-pressed="true"] .lbl{color:#fff}
+:root[data-theme="dark"] .tick[aria-pressed="true"] .n,
+:root[data-theme="dark"] .tick[aria-pressed="true"] .lbl{color:#0E1411}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .tick[aria-pressed="true"] .n,
+  :root:not([data-theme="light"]) .tick[aria-pressed="true"] .lbl{color:#0E1411}
+}
+.tickcap{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+
+/* timer */
+.timer{text-align:right;min-width:230px}
+@media (max-width:760px){.timer{text-align:left}}
+#clock{
+  font-family:var(--mono);font-size:clamp(3.4rem,11vw,4.6rem);font-weight:500;
+  letter-spacing:-.04em;line-height:1;display:block;font-variant-numeric:tabular-nums;
+}
+#clock.running{color:var(--action)}
+#clock.spent{color:var(--structure)}
+.timerbar{height:3px;background:var(--line);border-radius:2px;margin:14px 0 14px;overflow:hidden}
+.timerbar i{display:block;height:100%;background:var(--action);width:0%;transition:width .9s linear}
+.tbtns{display:flex;gap:8px;justify-content:flex-end}
+@media (max-width:760px){.tbtns{justify-content:flex-start}}
+.tbtn{
+  border:1.5px solid var(--line);background:var(--surface);border-radius:var(--r);
+  padding:9px 16px;font-size:13px;font-weight:500;letter-spacing:.01em;
+}
+.tbtn:hover{border-color:var(--structure)}
+.tbtn.primary{background:var(--action);border-color:var(--action);color:#fff}
+.tbtn.primary:hover{filter:brightness(1.06)}
+#timerNote{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin-top:12px}
+
+/* bad day */
+.badbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:34px;padding-top:24px;border-top:1px dashed var(--line)}
+#badBtn{
+  border:1.5px solid var(--line);background:transparent;border-radius:var(--r);
+  padding:9px 16px;font-size:13px;font-weight:500;
+}
+#badBtn:hover{border-color:var(--action);color:var(--action)}
+#badBtn[aria-pressed="true"]{background:var(--action-soft);border-color:var(--action);color:var(--action)}
+.badhint{font-size:13px;color:var(--faint);max-width:46ch}
+
+/* ---------- section frame ---------- */
+section{padding:52px 0;border-bottom:1px solid var(--line)}
+.shead{display:flex;align-items:baseline;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.shead h2{font-size:1.05rem;font-weight:600;letter-spacing:-.01em}
+.shead .num{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--structure);font-weight:600}
+.shead .note{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-left:auto}
+
+/* ---------- gate ---------- */
+.gate{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:40px}
+@media (max-width:760px){.gate{grid-template-columns:1fr;gap:28px}}
+.gatecount{border-left:3px solid var(--action);padding-left:18px}
+.gatecount .big{font-family:var(--mono);font-size:3.4rem;font-weight:500;letter-spacing:-.04em;line-height:1}
+.gatecount .unit{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:6px}
+.gatecount .when{font-size:14px;color:var(--dim);margin-top:14px}
+.fork{display:flex;flex-direction:column;gap:0}
+.forkrow{display:grid;grid-template-columns:minmax(0,148px) minmax(0,1fr);gap:20px;padding:16px 0;border-top:1px solid var(--line)}
+.forkrow:last-child{border-bottom:1px solid var(--line)}
+@media (max-width:560px){.forkrow{grid-template-columns:1fr;gap:6px}}
+.cond{font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.02em}
+.cond.pass{color:var(--structure)}
+.cond.hold{color:var(--action)}
+.cond.kill{color:var(--text)}
+.conseq{font-size:14.5px;color:var(--dim);line-height:1.5}
+
+/* ---------- rail ---------- */
+.rail{position:relative;padding-left:34px}
+.rail::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:1.5px;background:var(--line)}
+.slab{position:relative;margin-bottom:12px;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.slab::before{
+  content:"";position:absolute;left:-32px;top:22px;width:19px;height:19px;border-radius:50%;
+  background:var(--bg);border:1.5px solid var(--line);
+}
+.slab.done::before{background:var(--line);border-color:var(--line)}
+.slab.open::before{background:var(--action);border-color:var(--action);box-shadow:0 0 0 4px var(--action-soft)}
+.slab.open{border-color:var(--action)}
+.slab.next{border-color:var(--structure)}
+.slab.next::before{background:var(--structure);border-color:var(--structure);box-shadow:0 0 0 4px var(--structure-soft)}
+.slab.next .status{color:var(--structure);border-color:var(--structure);background:var(--structure-soft)}
+.slabtop{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.slabtop h3{font-size:1rem;font-weight:600}
+.slabtop .dates{font-family:var(--mono);font-size:11.5px;color:var(--faint);letter-spacing:.02em}
+.status{
+  margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;
+  font-weight:600;padding:3px 9px;border-radius:3px;border:1px solid var(--line);color:var(--faint);white-space:nowrap;
+}
+.slab.open .status{color:var(--action);border-color:var(--action);background:var(--action-soft)}
+.slab.done .status{color:var(--faint)}
+.target{margin-top:12px;font-size:14.5px;color:var(--dim)}
+.target b{color:var(--text);font-weight:600}
+.sealed{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.sealbtn{background:transparent;border:1px solid var(--line);border-radius:3px;padding:6px 12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.sealbtn:hover{border-color:var(--structure);color:var(--structure)}
+.sealnote{font-size:12.5px;color:var(--faint);max-width:44ch}
+.detail{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.detail ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:7px}
+.detail li{font-size:14.5px;color:var(--dim)}
+.detail[hidden]{display:none}
+
+/* ---------- shocks ---------- */
+.shocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:12px}
+.shock{background:var(--surface);border:1.5px solid var(--line);border-left:3px solid var(--structure);border-radius:var(--r);padding:16px 18px}
+.shock.certain{border-left-color:var(--action)}
+.shock h3{font-size:14.5px;font-weight:600;margin-bottom:4px}
+.shock .cost{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+.shock p{margin:0;font-size:14px;color:var(--dim);line-height:1.5}
+
+/* ---------- rules ---------- */
+.rules{display:flex;flex-direction:column}
+.rule{display:grid;grid-template-columns:34px minmax(0,1fr);gap:18px;padding:14px 0;border-top:1px solid var(--line);align-items:baseline}
+.rule:last-child{border-bottom:1px solid var(--line)}
+.rule .i{font-family:var(--mono);font-size:12px;color:var(--structure);font-weight:600}
+.rule p{margin:0;font-size:15.5px}
+.rule small{display:block;color:var(--faint);font-size:13px;margin-top:3px}
+
+/* ---------- close ---------- */
+.close{padding:56px 0 0;text-align:left}
+.close p{font-size:clamp(1.3rem,3.4vw,1.8rem);font-weight:500;letter-spacing:-.02em;max-width:22ch;line-height:1.25;margin:0 0 14px}
+.close small{color:var(--faint);font-size:13px;font-family:var(--mono);letter-spacing:.06em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <span class="mark">Import Intelligence — 2027</span>
+    <span class="meta"><span id="todayStamp" class="mono">—</span><span id="phaseStamp" class="mono">—</span></span>
+  </header>
+
+  <!-- ============ THE ONE THING ============ -->
+  <div class="now">
+    <div class="eyebrow" id="eyebrow">Today</div>
+    <h1 id="headline">Nothing.</h1>
+    <p id="subline">Loading.</p>
+
+    <div class="nowgrid">
+      <div>
+        <div class="tickcap" id="tickcap">This phase</div>
+        <div class="ticks" id="ticks"></div>
+      </div>
+
+      <div class="timer" id="timerBox">
+        <span id="clock" class="mono">45:00</span>
+        <div class="timerbar"><i id="timerFill"></i></div>
+        <div class="tbtns">
+          <button class="tbtn primary" id="startBtn">Start</button>
+          <button class="tbtn" id="resetBtn">Reset</button>
+        </div>
+        <div id="timerNote">45 minutes. Then stop, even mid-sentence.</div>
+      </div>
+    </div>
+
+    <div class="badbar">
+      <button id="badBtn" aria-pressed="false">Bad day</button>
+      <span class="badhint" id="badHint">Press this instead of quitting. It replaces today with the floor.</span>
+    </div>
+  </div>
+
+  <!-- ============ GATE ============ -->
+  <section>
+    <div class="shead">
+      <span class="num" id="gateNum">GATE 0</span>
+      <h2 id="gateTitle">The next decision</h2>
+      <span class="note">Decided now, executed without debate</span>
+    </div>
+    <div class="gate">
+      <div class="gatecount">
+        <div class="big mono" id="gateDays">—</div>
+        <div class="unit" id="gateUnit">days away</div>
+        <div class="when" id="gateWhen">—</div>
+      </div>
+      <div class="fork" id="fork"></div>
+    </div>
+  </section>
+
+  <!-- ============ THE CORRIDOR ============ -->
+  <section>
+    <div class="shead">
+      <span class="num">THE YEAR</span>
+      <h2>Sealed until its gate opens</h2>
+      <span class="note">One phase at a time</span>
+    </div>
+    <div class="rail" id="rail"></div>
+  </section>
+
+  <!-- ============ SHOCKS ============ -->
+  <section>
+    <div class="shead">
+      <span class="num">BREAK GLASS</span>
+      <h2>When something goes wrong</h2>
+      <span class="note">Decided while calm</span>
+    </div>
+    <div class="shocks">
+      <div class="shock certain">
+        <h3>Ramadan</h3>
+        <div class="cost">Certain · ~5 weeks · ~18 Feb</div>
+        <p>Floor mode, already scheduled. One post a week, reply to everyone, build nothing new. No phase starts inside it.</p>
+      </div>
+      <div class="shock certain">
+        <h3>Eid al-Fitr / Eid al-Adha</h3>
+        <div class="cost">Certain · 1 week each</div>
+        <p>Floor mode. Nothing launches within five days either side.</p>
+      </div>
+      <div class="shock certain">
+        <h3>August</h3>
+        <div class="cost">Certain · 3–4 weeks</div>
+        <p>Algeria slows, heat, holidays. Reduced month, planned. Build, do not sell. No launches.</p>
+      </div>
+      <div class="shock">
+        <h3>Work crunch or audit</h3>
+        <div class="cost">High · 1–3 weeks</div>
+        <p>Floor mode. Publish from the buffer. Keep three pieces drafted ahead at all times — this is what makes it a non-event.</p>
+      </div>
+      <div class="shock">
+        <h3>Illness</h3>
+        <div class="cost">High · 3–10 days</div>
+        <p>Floor mode. No catch-up afterwards. Resume at normal, never at double.</p>
+      </div>
+      <div class="shock">
+        <h3>Family emergency</h3>
+        <div class="cost">Medium · 1–4 weeks</div>
+        <p>Full stop. No accounting, no guilt. Resume at the floor, not at the level you left.</p>
+      </div>
+      <div class="shock">
+        <h3>Motivation collapse</h3>
+        <div class="cost">Near certain · twice a year</div>
+        <p>The one that killed 2026. Drop to the floor. Do not re-plan, do not open a new document, do not read a business book. Re-planning during a collapse is the relapse.</p>
+      </div>
+      <div class="shock">
+        <h3>Something sells unexpectedly well</h3>
+        <div class="cost">Medium · no cost</div>
+        <p>Do not expand. Repeat the identical thing until it stops working.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RULES ============ -->
+  <section>
+    <div class="shead">
+      <span class="num">STANDING</span>
+      <h2>Eight rules</h2>
+      <span class="note">These do not change between gates</span>
+    </div>
+    <div class="rules">
+      <div class="rule"><span class="i mono">01</span><p>One channel. LinkedIn, until a gate says otherwise.</p></div>
+      <div class="rule"><span class="i mono">02</span><p>One offer at a time. Never two.</p></div>
+      <div class="rule"><span class="i mono">03</span><p>Nothing is built before it is sold.<small>Sell the review by hand first. The tool comes after people have paid for the outcome.</small></p></div>
+      <div class="rule"><span class="i mono">04</span><p>No new plan between gates.<small>Re-planning is the most convincing procrastination available to you. The gates are the only place the plan may change.</small></p></div>
+      <div class="rule"><span class="i mono">05</span><p>45 minutes is the ceiling of the commitment, not the floor of the ambition.</p></div>
+      <div class="rule"><span class="i mono">06</span><p>No scoring systems. Four numbers a week.<small>Pieces published. Subscribers. Conversations. DA earned.</small></p></div>
+      <div class="rule"><span class="i mono">07</span><p>Nothing is bought until something is sold.</p></div>
+      <div class="rule"><span class="i mono">08</span><p>No public commitment contracts, no penalty clauses.<small>The 2026 version carried 50,000 DA and a public admission. It changed nothing. The mechanism is deleted, not repaired.</small></p></div>
+    </div>
+  </section>
+
+  <div class="close">
+    <p id="closeLine">The first piece is not a strategy. It is a rep. There will be 150 of them.</p>
+    <small>Baseline 27 December 2026 — zero revenue, zero articles, zero subscribers.</small>
+  </div>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------------- plan data ---------------- */
+var PHASES = [
+  { id:"p0", name:"Proof of shipping", from:"2026-12-27", to:"2027-01-07",
+    target:"Publish <b>6 short pieces</b>. 300–400 words. LinkedIn only.",
+    ticks:6, tickLabel:"piece", tickcap:"6 pieces · Gate 0",
+    today:"Publish piece {n}.",
+    sub:"300–400 words. LinkedIn. One sitting, one slot. Research nothing — you already know this.",
+    floor:"Write three sentences of the next piece. That is the whole day.",
+    detail:["Not permitted: website, Webflow, Beehiiv, domain, dashboard, lead magnet, logo, DMs, outreach, pricing, business books.",
+            "There is currently zero evidence that output leaves your hands. Buy that evidence before buying anything else.",
+            "If publishing feels too heavy on a given day, halve the length. Never skip."] },
+
+  { id:"p1", name:"Thirty real people", from:"2027-01-08", to:"2027-02-11",
+    target:"<b>30 confirmed subscribers.</b> Thirty — not two hundred.",
+    ticks:5, tickLabel:"week", tickcap:"5 weeks · Gate 1",
+    today:"Three posts this week. Five comments before each one.",
+    sub:"One lead magnet only: the B/L checklist, one page, built in a single sitting. Beehiiv form is the whole website.",
+    floor:"One comment on a procurement post. Five minutes.",
+    detail:["3 posts a week · 5 comments before each of your own · 10 real conversations, questions not pitches.",
+            "One lead magnet: B/L verification checklist. One page. One sitting.",
+            "No site. The Beehiiv landing page is the site."] },
+
+  { id:"pr", name:"Floor mode — Ramadan", from:"2027-02-15", to:"2027-03-22",
+    target:"<b>Maintain.</b> Grow nothing. This is a planned state, not a failure.",
+    ticks:0, tickLabel:"", tickcap:"",
+    today:"One post this week. Reply to everyone. Build nothing.",
+    sub:"Dates approximate — Ramadan expected ~18 Feb to ~19 Mar, Eid al-Fitr ~20 Mar. Confirm nearer the time.",
+    floor:"Reply to one person. Done.",
+    detail:["Targets drop to maintain: 1 post a week, reply to everyone, nothing new built.",
+            "No phase starts inside this window.",
+            "Anything above the floor is credited forward. Nothing below it is debited."] },
+
+  { id:"p2", name:"First paid dinar", from:"2027-03-23", to:"2027-04-29",
+    target:"<b>3 paying customers.</b> Size does not matter. The first stranger who pays does.",
+    ticks:3, tickLabel:"sale", tickcap:"3 customers · Gate 2",
+    today:"Offer the paid import-file review to one more person.",
+    sub:"Sell a service, not a product: a written one-page risk note on their real B/L, Incoterm and payment terms. 5,000–10,000 DA. It can be sold before it exists.",
+    floor:"Send the offer to one person. One message.",
+    detail:["Offer it to the 30. Then to the next 30.",
+            "Every delivery produces one testimonial, one case study, one article.",
+            "No build time, no software, no waiting. The deliverable is a page of writing."] },
+
+  { id:"p3", name:"Make it repeat", from:"2027-04-30", to:"2027-08-26",
+    target:"<b>300,000 DA cumulative.</b>",
+    ticks:0, tickLabel:"", tickcap:"",
+    today:"Turn the manual review into the thing that makes it faster.",
+    sub:"Now, and only now, things get built — each one paid for by demand that already exists.",
+    floor:"One conversation with a past buyer.",
+    detail:["Productise the manual service into the tool people are already paying for.",
+            "Price moves up as proof accumulates. Never down.",
+            "Test one recurring offer once there are 15+ past buyers.",
+            "Eid al-Adha (~late May): one planned week of floor mode. August: reduced month, no launch."] },
+
+  { id:"p4", name:"Scale or switch", from:"2027-08-27", to:"2027-11-25",
+    target:"<b>One corporate conversation per week.</b>",
+    ticks:0, tickLabel:"", tickcap:"",
+    today:"One corporate conversation this week.",
+    sub:"One import audit at 150,000–300,000 DA outweighs three months of small sales.",
+    floor:"Send one email to one company.",
+    detail:["Price doubles for new buyers.",
+            "No new product categories. Depth, not breadth.",
+            "Gate 4 on 25 November is the car decision, made on the number and not the mood."] },
+
+  { id:"p5", name:"Close the year", from:"2027-11-26", to:"2027-12-31",
+    target:"<b>Collect, decide, write the post-mortem.</b>",
+    ticks:0, tickLabel:"", tickcap:"",
+    today:"Close out. Collect what is owed. Write the year's post-mortem.",
+    sub:"Same format as the 2026 one. Name the failure mode before planning anything.",
+    floor:"Write one line of the post-mortem.",
+    detail:["Collect everything outstanding.",
+            "Make the car decision on the number.",
+            "Write the post-mortem before writing any 2028 plan."] }
+];
+
+var GATES = [
+  { id:"GATE 0", title:"Six pieces, or you repeat", at:"2027-01-07", after:"p0", branches:[
+    ["6 published","pass","Phase 1 opens. Thirty real people."],
+    ["3–5 published","hold","Repeat Phase 0 for twelve more days. Add nothing."],
+    ["0–2 published","kill","The slot or the format is wrong, not the business. Halve the length to 150 words, move the slot, repeat. Do not proceed."]
+  ]},
+  { id:"GATE 1", title:"Thirty subscribers", at:"2027-02-11", after:"p1", branches:[
+    ["30 or more","pass","Proceed. Floor mode through Ramadan, then Phase 2."],
+    ["10–29","hold","Output is fine, the hook is weak. Same channel, new hook format, four weeks."],
+    ["Under 10, 15 posts out","kill","LinkedIn is not reaching your buyer. Switch primary channel to direct outreach. LinkedIn becomes secondary."],
+    ["Under 10 posts out","kill","Execution problem again, not a channel problem. Return to Phase 0 rules."]
+  ]},
+  { id:"GATE 2", title:"Somebody paid you", at:"2027-04-29", after:"p2", branches:[
+    ["3 or more customers","pass","The offer works. Phase 3 productises it."],
+    ["1–2 customers","hold","Price or audience slightly off. Halve the price, double the volume, four more weeks."],
+    ["0, after 20 offers","kill","The hypothesis is wrong. Kill it. Four weeks of conversations only: ask 15 procurement managers what they last paid money to fix. Rebuild from their answers, not from the old document."]
+  ]},
+  { id:"GATE 3", title:"300,000 DA", at:"2027-08-26", after:"p3", branches:[
+    ["300,000+","pass","Route B is live. Phase 4 scales it."],
+    ["100,000–299,000","hold","Route B slips to mid-2028. Continue. No panic, no new strategy."],
+    ["Under 100,000","kill","The car leaves 2027, said out loud rather than avoided. The year converts to the highest-paid use of the procurement skill: consulting day rates, a better job, or freelance import work. The content built so far is the credential."]
+  ]},
+  { id:"GATE 4", title:"The car decision", at:"2027-11-25", after:"p4", branches:[
+    ["On Route B","pass","Down payment placed. Car in 2028. The deadline was never the hostage."],
+    ["Short but earning","hold","Keep the machine. Move the date. Do not move the method."],
+    ["Not earning","kill","Close the business cleanly and convert the skill to income. A clean stop beats a third year of the same wish."]
+  ]}
+];
+
+/* ---------------- helpers ---------------- */
+function d(s){ var p=s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+function today(){ var n=new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+function days(a,b){ return Math.round((b-a)/86400000); }
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var DAYNAME=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+function fmt(dt){ return dt.getDate()+" "+MON[dt.getMonth()]+" "+dt.getFullYear(); }
+function fmtShort(dt){ return dt.getDate()+" "+MON[dt.getMonth()]; }
+
+var START = d("2026-12-27");
+var NOW = today();
+
+function activePhase(){
+  for(var i=0;i<PHASES.length;i++){
+    if(NOW >= d(PHASES[i].from) && NOW <= d(PHASES[i].to)) return PHASES[i];
+  }
+  return null;
+}
+function phaseState(p){
+  if(NOW > d(p.to)) return "done";
+  if(NOW < d(p.from)) return "locked";
+  return "open";
+}
+function nextGate(){
+  for(var i=0;i<GATES.length;i++){ if(NOW <= d(GATES[i].at)) return GATES[i]; }
+  return GATES[GATES.length-1];
+}
+
+/* ---------------- persisted state ---------------- */
+var KEY="plan2027.v1";
+var state = { ticks:{}, seals:{}, bad:false, badOn:"", left:2700, running:false, startedAt:0 };
+try{
+  var raw = localStorage.getItem(KEY);
+  if(raw){ var o=JSON.parse(raw); if(o && typeof o==="object"){ for(var k in state) if(k in o) state[k]=o[k]; } }
+}catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+/* bad-day flag only lasts the day it was pressed */
+var todayKey = NOW.getFullYear()+"-"+(NOW.getMonth()+1)+"-"+NOW.getDate();
+if(state.bad && state.badOn !== todayKey){ state.bad=false; save(); }
+
+/* ---------------- render: masthead ---------------- */
+var ph = activePhase();
+document.getElementById("todayStamp").textContent =
+  DAYNAME[NOW.getDay()].slice(0,3).toUpperCase()+" "+fmt(NOW);
+document.getElementById("phaseStamp").textContent =
+  NOW < START ? "NOT STARTED" : (ph ? ph.name.toUpperCase() : "BETWEEN PHASES");
+
+/* ---------------- render: the one thing ---------------- */
+var elHead=document.getElementById("headline"),
+    elSub=document.getElementById("subline"),
+    elEye=document.getElementById("eyebrow"),
+    elTicks=document.getElementById("ticks"),
+    elTickcap=document.getElementById("tickcap"),
+    elTimerBox=document.getElementById("timerBox"),
+    elBadBtn=document.getElementById("badBtn"),
+    elBadHint=document.getElementById("badHint");
+
+function countTicks(p){ var n=0, t=state.ticks[p.id]||{}; for(var k in t) if(t[k]) n++; return n; }
+
+function renderNow(){
+  var p = activePhase();
+
+  /* pre-start */
+  if(NOW < START){
+    var n = days(NOW, START);
+    elEye.textContent = "Until 27 December";
+    elHead.textContent = "Nothing.";
+    elSub.innerHTML = "Rest. No reading, no setup, no preparing, no buying a domain. The plan opens <b>Sunday 27 December</b> — "+
+      n+" day"+(n===1?"":"s")+" from now. Starting early is a 2026 behaviour.";
+    var ng=document.querySelector(".nowgrid"), bb=document.querySelector(".badbar");
+    if(ng) ng.style.display="none";
+    if(bb) bb.style.display="none";
+    return;
+  }
+
+  if(!p){
+    elEye.textContent = "Between phases";
+    elHead.textContent = "Hold.";
+    elSub.textContent = "You are between two phases. Do the floor, nothing more, until the next one opens.";
+    elTicks.innerHTML=""; elTickcap.textContent="";
+    return;
+  }
+
+  /* bad day overrides everything */
+  if(state.bad){
+    elEye.textContent = "Floor — "+p.name;
+    elHead.textContent = "Just this.";
+    elSub.innerHTML = "<b>"+p.floor+"</b><br>That counts as a full day. The chain is not broken. Come back tomorrow at normal — never at double.";
+    elTickcap.textContent = p.tickcap || "This phase";
+  } else {
+    var doneN = countTicks(p);
+    elEye.textContent = "Today — "+p.name;
+    if(p.ticks && doneN >= p.ticks){
+      elHead.textContent = "Gate cleared.";
+      elSub.innerHTML = "Everything this phase asked for is done. Add nothing. Wait for "+
+        (function(){ for(var i=0;i<GATES.length;i++) if(GATES[i].after===p.id) return GATES[i].id+" on "+fmt(d(GATES[i].at)); return "the gate"; })()+".";
+    } else {
+      elHead.textContent = p.today.replace("{n}", doneN+1);
+      elSub.textContent = p.sub;
+    }
+    elTickcap.textContent = p.tickcap || "This phase";
+  }
+
+  /* ticks */
+  elTicks.innerHTML = "";
+  if(p.ticks){
+    if(!state.ticks[p.id]) state.ticks[p.id] = {};
+    for(var i=1;i<=p.ticks;i++){
+      (function(i){
+        var on = !!state.ticks[p.id][i];
+        var b = document.createElement("button");
+        b.className = "tick";
+        b.type = "button";
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.setAttribute("aria-label", p.tickLabel+" "+i+(on?" — done":" — not done"));
+        b.innerHTML = '<span class="n mono">'+i+'</span><span class="lbl">'+p.tickLabel+'</span>';
+        b.addEventListener("click", function(){
+          state.ticks[p.id][i] = !state.ticks[p.id][i];
+          save(); renderNow();
+        });
+        elTicks.appendChild(b);
+      })(i);
+    }
+  } else {
+    elTickcap.textContent = p.tickcap || "No counter this phase — the number is the only measure";
+  }
+
+  elBadBtn.setAttribute("aria-pressed", state.bad ? "true":"false");
+  elBadBtn.textContent = state.bad ? "Back to normal" : "Bad day";
+  elBadHint.textContent = state.bad
+    ? "Floor mode is on for today only. It clears itself tomorrow."
+    : "Press this instead of quitting. It replaces today with the floor.";
+}
+
+elBadBtn.addEventListener("click", function(){
+  state.bad = !state.bad;
+  state.badOn = todayKey;
+  save(); renderNow();
+});
+
+/* ---------------- timer ---------------- */
+var TOTAL=2700;
+var elClock=document.getElementById("clock"),
+    elFill=document.getElementById("timerFill"),
+    elStart=document.getElementById("startBtn"),
+    elReset=document.getElementById("resetBtn"),
+    elNote=document.getElementById("timerNote");
+var tick=null;
+
+function remaining(){
+  if(!state.running) return state.left;
+  var r = state.left - Math.floor((Date.now()-state.startedAt)/1000);
+  return r>0 ? r : 0;
+}
+function paintTimer(){
+  var r = remaining();
+  var m = Math.floor(r/60), s = r%60;
+  elClock.textContent = (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+  elFill.style.width = (100*(TOTAL-r)/TOTAL)+"%";
+  elClock.className = "mono " + (r===0 ? "spent" : (state.running ? "running" : ""));
+  elStart.textContent = state.running ? "Pause" : (r<TOTAL ? "Resume" : "Start");
+  if(r===0){
+    elNote.textContent = "Stop. Even mid-sentence. That is what makes tomorrow cheap.";
+    if(state.running){ state.running=false; state.left=0; save(); }
+    if(tick){ clearInterval(tick); tick=null; }
+  } else {
+    elNote.textContent = state.running ? "Running. One thing only — nothing else open." : "45 minutes. Then stop, even mid-sentence.";
+  }
+}
+function loop(){ if(tick) clearInterval(tick); tick=setInterval(paintTimer,1000); }
+elStart.addEventListener("click", function(){
+  if(state.running){ state.left = remaining(); state.running=false; if(tick){clearInterval(tick);tick=null;} }
+  else { if(state.left<=0) state.left=TOTAL; state.startedAt=Date.now(); state.running=true; loop(); }
+  save(); paintTimer();
+});
+elReset.addEventListener("click", function(){
+  state.running=false; state.left=TOTAL; if(tick){clearInterval(tick);tick=null;}
+  save(); paintTimer();
+});
+
+/* ---------------- gate ---------------- */
+(function(){
+  var g = nextGate();
+  var n = days(NOW, d(g.at));
+  document.getElementById("gateNum").textContent = g.id;
+  document.getElementById("gateTitle").textContent = g.title;
+  document.getElementById("gateDays").textContent = n < 0 ? "—" : n;
+  document.getElementById("gateUnit").textContent = n === 1 ? "day away" : "days away";
+  document.getElementById("gateWhen").textContent =
+    DAYNAME[d(g.at).getDay()]+" "+fmt(d(g.at))+". The plan may change here and nowhere else.";
+  var f = document.getElementById("fork");
+  f.innerHTML = "";
+  g.branches.forEach(function(b){
+    var row = document.createElement("div");
+    row.className = "forkrow";
+    row.innerHTML = '<div class="cond '+b[1]+'">'+b[0]+'</div><div class="conseq">'+b[2]+'</div>';
+    f.appendChild(row);
+  });
+})();
+
+/* ---------------- rail ---------------- */
+(function(){
+  var rail = document.getElementById("rail");
+  rail.innerHTML = "";
+  var nextId = null;
+  for(var q=0;q<PHASES.length;q++){ if(phaseState(PHASES[q])==="locked"){ nextId=PHASES[q].id; break; } }
+  PHASES.forEach(function(p){
+    var st = phaseState(p);
+    var slab = document.createElement("div");
+    slab.className = "slab "+st+(p.id===nextId ? " next" : "");
+    var gateFor = null;
+    for(var i=0;i<GATES.length;i++) if(GATES[i].after===p.id) gateFor=GATES[i];
+
+    var statusText = st==="open" ? "Open now"
+      : (st==="done" ? "Closed"
+      : (p.id===nextId ? "Opens "+fmtShort(d(p.from)) : "Sealed"));
+    var html = '<div class="slabtop">'+
+      '<h3>'+p.name+'</h3>'+
+      '<span class="dates mono">'+fmtShort(d(p.from))+' – '+fmtShort(d(p.to))+'</span>'+
+      '<span class="status">'+statusText+'</span>'+
+      '</div>'+
+      '<div class="target">'+p.target+'</div>';
+
+    if(st==="open" || p.id===nextId){
+      html += '<div class="detail"><ul>'+p.detail.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul></div>';
+    } else {
+      var open = !!state.seals[p.id];
+      html += '<div class="sealed">'+
+        '<button class="sealbtn" data-seal="'+p.id+'">'+(open?"Re-seal":"Break seal")+'</button>'+
+        '<span class="sealnote">'+(open?"You are reading a phase that is not yours yet. Rule 4.":"Sealed on purpose. Reading ahead is how the last plan got written instead of executed.")+'</span>'+
+        '</div>'+
+        '<div class="detail" '+(open?"":"hidden")+'><ul>'+p.detail.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul></div>';
+    }
+    if(gateFor){
+      html += '<div class="target" style="margin-top:12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)">'+
+              gateFor.id+' · '+fmt(d(gateFor.at))+'</div>';
+    }
+    slab.innerHTML = html;
+    rail.appendChild(slab);
+  });
+  rail.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-seal]") : null;
+    if(!b) return;
+    var id = b.getAttribute("data-seal");
+    state.seals[id] = !state.seals[id];
+    save();
+    var slab = b.closest(".slab");
+    var det = slab.querySelector(".detail");
+    if(state.seals[id]){ det.hidden=false; b.textContent="Re-seal"; slab.querySelector(".sealnote").textContent="You are reading a phase that is not yours yet. Rule 4."; }
+    else { det.hidden=true; b.textContent="Break seal"; slab.querySelector(".sealnote").textContent="Sealed on purpose. Reading ahead is how the last plan got written instead of executed."; }
+  });
+})();
+
+/* ---------------- closing line ---------------- */
+(function(){
+  var p = activePhase();
+  var el = document.getElementById("closeLine");
+  if(NOW < START) el.textContent = "Do nothing for "+days(NOW,START)+" more day"+(days(NOW,START)===1?"":"s")+". Then publish piece one.";
+  else if(p && p.id==="p0") el.textContent = "The first piece is not a strategy. It is a rep. There will be 150 of them.";
+  else el.textContent = "Small, repeated, boring, shipped. That is the whole method.";
+})();
+
+/* ---------------- boot + hot reload ---------------- */
+function boot(d){
+  if(d && typeof d==="object" && d.s){ try{ for(var k in state) if(k in d.s) state[k]=d.s[k]; }catch(e){} }
+  renderNow();
+  paintTimer();
+  if(state.running) loop();
+}
+if(window.claude && window.claude.hot){
+  window.claude.hot.snapshot(function(){ return { s: { ticks:state.ticks, seals:state.seals, bad:state.bad, badOn:state.badOn, left:remaining(), running:state.running, startedAt:state.startedAt } }; });
+  window.claude.hot.ready ? window.claude.hot.ready(boot) : boot({});
+} else {
+  boot({});
+}
+})();
+</script>
+</body>
+</html>
