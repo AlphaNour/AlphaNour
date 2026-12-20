@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Route to Germany</title>
+<meta name="claude:search" content="A career dossier for an Algerian industrial engineer working in medical device procurement who wants to move to Algiers and then Germany. It compares three migration routes with cost, time and probability, lists the certifications worth buying in priority order with links and fees, gives a copyable CV skeleton written for German recruiters, and explains how to restructure a side business into a professional credential. Includes a first-30-days checklist that ticks off and saves.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a case dossier — serif headings over a narrow measure, tables that
+   carry the comparisons, one red marker reserved for "do this first". */
+:root{
+  --paper:#F6F7F8; --surface:#FFFFFF; --line:#DFE3E7;
+  --ink:#14181C; --dim:#4A5560; --faint:#828D98;
+  --structure:#1B3A5C; --structure-soft:#E8EEF5;
+  --accent:#B3261E; --accent-soft:#FBEAE8;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --paper:#10141A; --surface:#171D25; --line:#28313C;
+  --ink:#E8EDF2; --dim:#A3AEBA; --faint:#6E7986;
+  --structure:#7FA8D4; --structure-soft:#192636;
+  --accent:#E8705F; --accent-soft:#2B1A17;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --paper:#10141A; --surface:#171D25; --line:#28313C;
+  --ink:#E8EDF2; --dim:#A3AEBA; --faint:#6E7986;
+  --structure:#7FA8D4; --structure-soft:#192636;
+  --accent:#E8705F; --accent-soft:#2B1A17;
+  color-scheme:dark; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 80px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;text-wrap:balance;margin:0;letter-spacing:-.01em}
+a{color:var(--structure);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+header.top{padding:40px 0 28px;border-bottom:2px solid var(--ink)}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+header.top h1{font-size:clamp(2.1rem,6vw,3.2rem);line-height:1.04;max-width:18ch}
+header.top p{color:var(--dim);max-width:60ch;margin:16px 0 0;font-size:1.04rem}
+
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+.snum{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--faint);display:block;margin-bottom:8px}
+section>h2{font-size:1.6rem;margin-bottom:8px}
+.lede{color:var(--dim);max-width:62ch;margin:0 0 26px;font-size:1.02rem}
+p{max-width:64ch}
+
+.verdict{background:var(--surface);border:1.5px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;padding:22px 24px;margin-bottom:24px}
+.verdict .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.verdict h3{font-size:1.22rem;margin-bottom:8px}
+.verdict p{margin:0;color:var(--dim);font-size:15px}
+.verdict.alt{border-left-color:var(--structure)}
+.verdict.alt .lab{color:var(--structure)}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:500;background:var(--structure-soft)}
+tbody tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pri{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;padding:2px 7px;border-radius:3px;border:1px solid var(--line);color:var(--faint);white-space:nowrap}
+.pri.one{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.pri.two{background:var(--structure-soft);border-color:var(--structure);color:var(--structure)}
+
+.moves{display:flex;flex-direction:column;gap:0}
+.move{display:grid;grid-template-columns:38px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+.move:last-child{border-bottom:1px solid var(--line)}
+.move .i{font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:500;padding-top:3px}
+.move h3{font-size:1.02rem;font-family:var(--sans);font-weight:600;margin-bottom:5px}
+.move p{margin:0;color:var(--dim);font-size:14.8px}
+
+.cvbox{background:var(--surface);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.cvbar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--structure-soft)}
+.cvbar span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--structure)}
+.cvbar button{margin-left:auto;border:1px solid var(--structure);background:transparent;color:var(--structure);border-radius:3px;padding:5px 12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+.cvbar button:hover{background:var(--structure);color:var(--surface)}
+pre{margin:0;padding:18px;overflow-x:auto;font-family:var(--mono);font-size:12.6px;line-height:1.72;color:var(--ink);white-space:pre;tab-size:2}
+
+ul.clean{margin:0 0 0 0;padding-left:20px;display:flex;flex-direction:column;gap:9px;max-width:64ch}
+ul.clean li{color:var(--dim);font-size:15px}
+ul.clean li b{color:var(--ink);font-weight:600}
+
+.checks{display:flex;flex-direction:column}
+.chk{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:14px;align-items:start;padding:13px 0;border-top:1px solid var(--line)}
+.chk:last-child{border-bottom:1px solid var(--line)}
+.chk input{margin:4px 0 0;width:17px;height:17px;accent-color:var(--accent);cursor:pointer}
+.chk label{cursor:pointer;font-size:15px}
+.chk label small{display:block;color:var(--faint);font-size:13px;margin-top:2px}
+.chk .cost{font-family:var(--mono);font-size:11.5px;color:var(--faint);white-space:nowrap;padding-top:2px}
+.chk input:checked + label{color:var(--faint);text-decoration:line-through;text-decoration-color:var(--line)}
+
+.callout{background:var(--structure-soft);border-radius:4px;padding:18px 22px;margin:24px 0 0}
+.callout p{margin:0;font-size:15px;color:var(--dim)}
+.callout b{color:var(--ink)}
+footer{padding:36px 0 0;color:var(--faint);font-size:13px}
+footer p{max-width:64ch}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">Career dossier · December 2026</div>
+  <h1>Route to Germany</h1>
+  <p>Industrial engineer, two years in medical device procurement, Tlemcen. Three routes out, the certifications that actually matter, a CV a German recruiter can read, and the shortcut that skips most of the queue.</p>
+</header>
+
+<section>
+  <span class="snum">01</span>
+  <h2>The verdict</h2>
+  <p class="lede">Two routes need roughly €13,000 you do not have. One needs none. That single fact decides this.</p>
+
+  <div class="verdict">
+    <div class="lab">Primary</div>
+    <h3>Algiers multinational → German in parallel → Blue Card hire in 3 years</h3>
+    <p>A job offer carries the visa, so no blocked account is ever required. Algiers buys you a CV a foreigner can price, triples your income, and costs nothing but a move. German study runs alongside it the whole time. Slowest on paper, highest probability of actually happening.</p>
+  </div>
+
+  <div class="verdict alt">
+    <div class="lab">Backup — if capital becomes the binding constraint</div>
+    <h3>Gulf for 24–36 months, then Germany</h3>
+    <p>Tax-free income solves the car, the blocked account and the certification budget at the same time — things that take a decade on an Algerian salary. The cost is that Gulf experience reads less strongly to a German employer than European experience. Take this if Algiers stalls for more than a year.</p>
+  </div>
+
+  <div class="verdict alt">
+    <div class="lab">Only if someone funds it</div>
+    <h3>Opportunity Card or a German Master's</h3>
+    <p>Both are excellent and both are gated behind roughly €13,000 in a blocked account. Do not spend two years saving for this when the Blue Card route needs nothing. Revisit only if family capital appears.</p>
+  </div>
+</section>
+
+<section>
+  <span class="snum">02</span>
+  <h2>The routes, side by side</h2>
+  <p class="lede">Probabilities are my judgement from your profile, not published data. Treat them as weights, not forecasts.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Route</th><th>Capital</th><th>Time</th><th>Odds</th><th>Breaks if</th></tr></thead>
+    <tbody>
+      <tr><td><b>Algiers → Blue Card</b></td><td class="num">~0</td><td class="num">3–4 yrs</td><td class="num">50–60%</td><td>You never learn German</td></tr>
+      <tr><td><b>Algiers → internal transfer</b></td><td class="num">~0</td><td class="num">4–6 yrs</td><td class="num">25–35%</td><td>Employer has no German parent</td></tr>
+      <tr><td><b>Gulf → Germany</b></td><td class="num">~0</td><td class="num">4–5 yrs</td><td class="num">40–50%</td><td>You settle and stop moving</td></tr>
+      <tr><td><b>Opportunity Card</b></td><td class="num">€13,092</td><td class="num">1–2 yrs</td><td class="num">40–50%</td><td>No job inside 12 months</td></tr>
+      <tr><td><b>German Master's</b></td><td class="num">~€13,000</td><td class="num">3–4 yrs</td><td class="num">50–60%</td><td>Blocked account never funded</td></tr>
+      <tr><td><b>France first, Germany later</b></td><td class="num">low</td><td class="num">2–4 yrs</td><td class="num">45–55%</td><td>You actually like France</td></tr>
+      <tr><td><b>Direct German hire now</b></td><td class="num">~0</td><td class="num">12 mo</td><td class="num">10–15%</td><td>No German, 2 yrs' experience</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout"><p><b>Blue Card thresholds your employer must clear:</b> €50,700 standard or €45,934.20 reduced in 2026, rising to €53,100 and €48,108.60 on 1 January 2027. The reduced rate covers shortage occupations and recent graduates. Bonuses don't count toward it.</p></div>
+</section>
+
+<section>
+  <span class="snum">03</span>
+  <h2>The shortcut stack</h2>
+  <p class="lede">Six moves that skip queues other people stand in. Four cost nothing.</p>
+  <div class="moves">
+    <div class="move"><span class="i">01</span><div>
+      <h3>Stop applying as a buyer</h3>
+      <p>Pure procurement is the hardest role to win without German, because buying is negotiation and negotiation happens in German. Supplier quality engineering, supply chain planning, MDR compliance and operations roles tolerate English far better — and your industrial engineering degree qualifies you for all of them. Enter through those doors, move back to procurement once you're inside the country.</p></div></div>
+    <div class="move"><span class="i">02</span><div>
+      <h3>Become the MDR person at the job you already have</h3>
+      <p>You work inside a medical device manufacturer with a quality system. Get yourself onto supplier audits, ISO 13485 internal audits, and MDR technical documentation. It costs nothing, you can start next week, and it converts "procurement in Algeria" into "medtech supplier quality under EU MDR" — a genuine shortage profile in Germany.</p></div></div>
+    <div class="move"><span class="i">03</span><div>
+      <h3>Only apply to employers with a European parent</h3>
+      <p>Getting hired locally by a German or European group and transferring internally is vastly easier than being hired into Germany from outside. Filter every Algiers application by this one criterion. It costs you nothing to prefer them.</p></div></div>
+    <div class="move"><span class="i">04</span><div>
+      <h3>Use ZAV — Germany's own placement service</h3>
+      <p>The Bundesagentur für Arbeit runs a free international placement service for foreign skilled workers. Most applicants never use it and compete blind on job boards instead.</p></div></div>
+    <div class="move"><span class="i">05</span><div>
+      <h3>Target Tuttlingen, not "Germany"</h3>
+      <p>Tuttlingen calls itself the world capital of medical technology — hundreds of device manufacturers in one district. Add Siemens Healthineers, B. Braun, Fresenius, Dräger and Karl Storz. Searching a cluster beats searching a country.</p></div></div>
+    <div class="move"><span class="i">06</span><div>
+      <h3>Check anabin this week</h3>
+      <p>Free, takes an hour, and decides whether half this dossier is open or closed. Your institution needs an <b>H+</b> rating with your degree listed. If it's unclear, €208 and about three months buys a ZAB Statement of Comparability that settles it permanently.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <span class="snum">04</span>
+  <h2>Certifications, in the order worth buying</h2>
+  <p class="lede">Most people buy five and need two. Priority 1 items are the ones I'd actually spend money on.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>What</th><th>Who</th><th>Cost</th><th>For</th><th></th></tr></thead>
+    <tbody>
+      <tr><td><b>anabin check</b></td><td><a href="https://anabin.kmk.org">anabin.kmk.org</a></td><td class="num">Free</td><td>Everything</td><td><span class="pri one">Do first</span></td></tr>
+      <tr><td><b>ZAB Statement of Comparability</b></td><td><a href="https://www.anerkennung-in-deutschland.de/html/en/pro/assessment-higher-education-qualifications.php">KMK ZAB</a></td><td class="num">€208 · ~3 mo</td><td>Blue Card, skilled worker visa</td><td><span class="pri one">Priority 1</span></td></tr>
+      <tr><td><b>German A1 → B1 → B2</b></td><td><a href="https://www.goethe.de/ins/dz/en/index.html">Goethe</a>, telc, ÖSD</td><td class="num">Exam fees only if self-taught</td><td>Every route. The biggest single lever you have</td><td><span class="pri one">Priority 1</span></td></tr>
+      <tr><td><b>ISO 13485 Lead Auditor</b></td><td>TÜV SÜD, BSI, SGS, DNV</td><td class="num">~$1,500–2,500</td><td>The medtech shortcut. Your differentiator</td><td><span class="pri one">Priority 1</span></td></tr>
+      <tr><td><b>EU MDR 2017/745 training</b></td><td>TÜV SÜD, TÜV Rheinland, BSI</td><td class="num">~€500–1,500</td><td>Pairs with ISO 13485. Together they're rare</td><td><span class="pri two">Priority 2</span></td></tr>
+      <tr><td><b>ASCM CSCP</b></td><td><a href="https://www.ascm.org/certifications/cscp/">ascm.org</a></td><td class="num">~$995 member / $1,330 not</td><td>Germany and global industry. No prerequisites since 2022</td><td><span class="pri two">Priority 2</span></td></tr>
+      <tr><td><b>ASCM CPIM</b></td><td><a href="https://www.ascm.org/">ascm.org</a></td><td class="num">~$495 member / $645 not</td><td>Planning and operations roles</td><td><span class="pri">Optional</span></td></tr>
+      <tr><td><b>CIPS Level 4 → MCIPS</b></td><td><a href="https://www.cips.org/qualifications">cips.org</a></td><td class="num">~£2,600 est. · verify</td><td>Choose this <i>only</i> if you take the Gulf route</td><td><span class="pri">Fork</span></td></tr>
+      <tr><td><b>SAP MM / Ariba</b></td><td>SAP Learning, openSAP</td><td class="num">Varies, some free</td><td>Practical screen-passer. German industry runs on SAP</td><td><span class="pri two">Priority 2</span></td></tr>
+      <tr><td><b>Six Sigma Green Belt</b></td><td>ASQ, IASSC</td><td class="num">Varies</td><td>Plays to the engineering degree</td><td><span class="pri">Optional</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout"><p><b>The CIPS / ASCM fork:</b> CIPS is the stronger name in the UK and the Gulf. ASCM (formerly APICS) is the one German and global industry recognises. Pick by destination, not by prestige — and don't buy both.</p>
+  <p style="margin-top:10px"><b>Language, a practical warning:</b> the Goethe-Institut in Algiers is not currently running German courses and expects to restart around spring 2027. Plan on online study and sitting the exam wherever you can — telc and ÖSD are accepted alongside Goethe.</p></div>
+</section>
+
+<section>
+  <span class="snum">05</span>
+  <h2>Your CV, restructured</h2>
+  <p class="lede">A German recruiter cannot price "Procurement Manager, Tlemcen". They can price numbers and standards. Every line below exists to make you legible to someone who has never heard of your employer.</p>
+
+  <ul class="clean" style="margin-bottom:24px">
+    <li><b>Two pages maximum</b>, reverse chronological. A photo is still normal in Germany — use a professional one, or omit it and lose nothing.</li>
+    <li><b>Spend under management is the metric.</b> Annual spend, number of suppliers, number of countries. Without these you are unreadable.</li>
+    <li><b>Name the standards explicitly</b> — ISO 13485, EU MDR 2017/745, ISO 9001, Incoterms 2020. Recruiters and filters both search for them.</li>
+    <li><b>Give the company context in one line</b> — sector, headcount, what it makes. They have never heard of it.</li>
+    <li><b>Address the visa head on.</b> Silence here produces silent rejections.</li>
+    <li><b>Languages in CEFR levels</b>, never "fluent" or "good".</li>
+    <li><b>Write a one-page Anschreiben.</b> Germany still expects a cover letter, and most international applicants skip it.</li>
+  </ul>
+
+  <div class="cvbox">
+    <div class="cvbar"><span>CV skeleton</span><button id="copyCv" type="button">Copy</button></div>
+<pre id="cvText">FIRSTNAME LASTNAME
+Industrial Engineer — Medical Device Supply Chain
+Tlemcen, Algeria · email · phone · linkedin.com/in/you
+
+PROFILE
+Industrial engineer with Nyears in procurement for a medical device
+manufacturer operating under ISO 13485. Manage EURX annual spend across
+N suppliers in N countries, with direct responsibility for import
+documentation, Incoterms selection and payment-risk structuring.
+Seeking supplier quality / supply chain roles in the German medtech
+sector. German: Bx. Degree assessed by ZAB (or: assessment in progress).
+
+EXPERIENCE
+Procurement Manager | Company Name | Tlemcen, Algeria | 20XX–present
+Medical device manufacturer, N employees, N product lines, EURX revenue.
+· Managed EURX annual direct spend across N suppliers in China, EU, Turkey
+· Qualified and audited N suppliers against ISO 13485 requirements
+· Cut landed cost N% by restructuring Incoterms from CIF to FOB on N lanes
+· Reduced supplier lead time from N to N days across the top N components
+· Eliminated EURX in demurrage by rebuilding B/L verification before release
+· Negotiated payment terms from advance TT to LC / DP on N% of spend
+
+EDUCATION
+Diplôme d'Ingénieur d'État, Industrial Engineering | University | 20XX
+ZAB Statement of Comparability: German equivalent — [result]
+
+CERTIFICATIONS
+ISO 13485:2016 Lead Auditor | Body | 20XX
+EU MDR 2017/745 | Body | 20XX
+ASCM CSCP | 20XX
+
+LANGUAGES
+Arabic — native · French — C1 · English — C1 · German — Bx (certificate, date)
+
+SYSTEMS
+SAP MM · Excel (advanced) · ERP name · Incoterms 2020 · ISO 13485 · EU MDR
+
+WORK AUTHORISATION
+Requires sponsorship. Eligible for EU Blue Card; degree recognition
+complete (ZAB, date). Available to relocate at N weeks' notice.</pre>
+  </div>
+</section>
+
+<section>
+  <span class="snum">06</span>
+  <h2>The business, restructured</h2>
+  <p class="lede">As a revenue venture it competes with your career. As a credential it accelerates it. Same work, different target.</p>
+
+  <p>Stated plainly: a side business usually <i>damages</i> a German application when it reads as "I run a company" — recruiters hear divided attention and flight risk. It helps enormously when it reads as <b>a public body of expertise</b>. So change what it is for.</p>
+
+  <ul class="clean" style="margin-top:20px">
+    <li><b>Change the audience.</b> Write for European medtech supply chain, not Algerian importers. In English. The reader you are writing for is a German hiring manager who googles your name.</li>
+    <li><b>Change the subject.</b> Supplier qualification under ISO 13485, MDR implications for sourcing, import risk in regulated goods. Not generic procurement tips.</li>
+    <li><b>Change the LinkedIn headline</b> to the destination, not the present: <i>Industrial Engineer · Medical Device Supply Chain · ISO 13485 / EU MDR</i>.</li>
+    <li><b>Change what money is for.</b> Revenue funds the certifications and the exams. Not the car. The car is a German purchase.</li>
+    <li><b>Prefer consulting income over product sales.</b> "Advised N companies on supplier qualification" reads as expertise. Selling files reads as e-commerce.</li>
+    <li><b>Skip the LLC.</b> A registered Algerian company does nothing for a visa. Register only when revenue forces you to.</li>
+    <li><b>Once you reach B1, publish something in German.</b> Even imperfectly. Nothing signals commitment to a German employer more cheaply.</li>
+  </ul>
+
+  <div class="callout"><p>This also fixes the belief problem. The business stopped being believable when its only purpose was a car you could buy another way. Give it the job of buying your credentials and building your public record, and every article visibly moves you toward Germany. That is a purpose you can feel on a Tuesday night.</p></div>
+</section>
+
+<section>
+  <span class="snum">07</span>
+  <h2>First 30 days</h2>
+  <p class="lede">Nothing here needs money except one item. Tick as you go — it saves in this browser.</p>
+  <div class="checks" id="checks"></div>
+</section>
+
+<footer>
+  <p>Probabilities are judgement, not data. Fees and thresholds were checked in December 2026 and move — verify anything you are about to pay for. Blue Card thresholds rise again on 1 January 2027.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+var ITEMS = [
+  ["anabin","Look up your university and degree in anabin","Free · 1 hour","Need an H+ rating with the degree listed. This decides everything else."],
+  ["zab","Start the ZAB Statement of Comparability if anabin is unclear","€208 · ~3 months","Takes three months, so it has to start now, not later."],
+  ["german","Start German. Daily, online, no excuses","Free to start","Goethe Algiers is closed until roughly spring 2027. Study online, sit telc or ÖSD."],
+  ["qms","Ask your quality manager to put you on the next supplier audit","Free","This is the single highest-value unpaid move available to you."],
+  ["linkedin","Rewrite LinkedIn in English, headlined for the destination","Free","Industrial Engineer · Medical Device Supply Chain · ISO 13485 / EU MDR."],
+  ["cv","Rebuild the CV on the skeleton above, with real numbers","Free","Spend managed, supplier count, countries. Dig the numbers out of your ERP."],
+  ["algiers","List every Algiers employer with a European parent","Free","Filter hard. Only this list gets applications."],
+  ["zav","Register with ZAV, Germany's international placement service","Free","Most applicants never discover it exists."],
+  ["spend","Price ISO 13485 Lead Auditor with three providers","Free to ask","Buy it when the business or savings can cover it. Not before."]
+];
+var KEY="germany.dossier.v1", st={};
+try{ var r=localStorage.getItem(KEY); if(r) st=JSON.parse(r)||{}; }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
+var box=document.getElementById("checks");
+ITEMS.forEach(function(it){
+  var d=document.createElement("div"); d.className="chk";
+  var id="chk-"+it[0];
+  d.innerHTML='<input type="checkbox" id="'+id+'"'+(st[it[0]]?" checked":"")+'>'+
+    '<label for="'+id+'">'+it[1]+'<small>'+it[3]+'</small></label>'+
+    '<span class="cost">'+it[2]+'</span>';
+  box.appendChild(d);
+  d.querySelector("input").addEventListener("change",function(e){ st[it[0]]=e.target.checked; save(); });
+});
+var cv=document.getElementById("copyCv");
+cv.addEventListener("click",function(){
+  var t=document.getElementById("cvText").textContent;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){ cv.textContent="Copied"; setTimeout(function(){cv.textContent="Copy";},1600); },
+      function(){ cv.textContent="Select it manually"; setTimeout(function(){cv.textContent="Copy";},2200); });
+  } else { cv.textContent="Select it manually"; setTimeout(function(){cv.textContent="Copy";},2200); }
+});
+if(window.claude&&window.claude.hot){
+  window.claude.hot.snapshot(function(){ return {st:st}; });
+  var b=function(d){ if(d&&d.st){ st=d.st; for(var k in st){ var el=document.getElementById("chk-"+k); if(el) el.checked=!!st[k]; } } };
+  window.claude.hot.ready?window.claude.hot.ready(b):b({});
+}
+})();
+</script>
+</body>
+</html>
