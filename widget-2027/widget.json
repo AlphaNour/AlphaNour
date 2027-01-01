@@ -1,0 +1,25 @@
+{"harness": "2.0", "platform": "android", 
+  "name": "Index 2027",
+  "prompt": "A sleek, cutting-edge widget with a strong focus on 2027, clean with no data of mine in it, so any user can enter their affirmations one by one and get them back as they change over time, with a little numbering.",
+  "look": {
+    "level": 3,
+    "style": "Year lane",
+    "move": "lane",
+    "idea": "Today's line, and how far into 2027 today stands",
+    "hero": "the line of the day, Bold, 28 where it fits",
+    "archetype": "headline",
+    "palette": "deep grey ground and box, one signal orange on the lane and the add disc",
+    "type": "default, the line Bold, the numbers Medium"
+  },
+  "input": {
+    "action": "add",
+    "hint": "Write one line",
+    "sample": "I begin before I feel ready",
+    "share": true
+  },
+  "hosts": [],
+  "connector": null,
+  "updates": [
+    { "kind": "clock", "origin": "inferred", "every": 1440 }
+  ]
+}

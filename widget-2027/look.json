@@ -1,0 +1,56 @@
+{
+  "level": 3,
+  "use": "personal",
+  "core": "today's affirmation line, its index number, how many lines there are, the day of 2027 and the year's progress, and a way to type a new line",
+  "asked": "sleek, cutting edge, strong focus for 2027, modern sans serif, dark grey, lil numerotation, no emojis",
+  "theme": null,
+  "manner": null,
+  "play": false,
+  "build": "word",
+  "ideas": [
+    {
+      "name": "Index margin",
+      "body": "headline layout; the index number stands in the margin, the line beside it, like an entry in a register",
+      "move": "digits",
+      "holds": "the margin number says which line; a thin rule says how far 2027 has gone; the text is the line of the day",
+      "own": false,
+      "ground": "#17191D ground, #0D0E11 night, #23262B box, #1A1C20 box night, #FF5D2E accent",
+      "rows": "number in the margin, line beside it, today's number in the accent",
+      "fit": 5,
+      "calm": false
+    },
+    {
+      "name": "Year keys",
+      "body": "keys layout; the whole index as a grid of small numbered cells, today's cell filled, the line under it",
+      "move": "keys",
+      "holds": "a cell per line in the index; the filled cell is today; the text is the line",
+      "own": false,
+      "ground": "#17191D ground, #0D0E11 night, #23262B box, #1A1C20 box night, #FF5D2E accent",
+      "rows": "a cell per line with its number inside, filled for today",
+      "fit": 4,
+      "calm": false
+    },
+    {
+      "name": "Year lane",
+      "body": "level layout; a lane of marks for the days of 2027 with today marked, the line of the day above it",
+      "move": "lane",
+      "holds": "the lane is the year, the lit mark is today, the text is the line",
+      "own": false,
+      "ground": "#17191D ground, #0D0E11 night, #23262B box, #1A1C20 box night, #FF5D2E accent",
+      "rows": "no rows, a lane of day marks",
+      "fit": 3,
+      "calm": false
+    },
+    {
+      "name": "One line",
+      "body": "count layout; type and one rule alone, the line large with a small stamp over it",
+      "move": "split",
+      "holds": "the stamp gives the number and the day, the text below is everything else",
+      "own": false,
+      "ground": "#17191D ground, #0D0E11 night, #23262B box, #1A1C20 box night, #FF5D2E accent",
+      "rows": "no rows",
+      "fit": 4,
+      "calm": true
+    }
+  ]
+}
