@@ -1,11 +1,11 @@
 // 2027: a numbered index of your own lines, one of them each day, over a lane of the year.
 // The request: a sleek, cutting-edge widget focused on 2027, clean with no data of mine in it,
 // so any user types their affirmations one by one and gets them back a day at a time, numbered.
-// Change: black and sleek, 2027 at the top, and a switch button to step through them like a carousel.
+// Change: black and sleek, 2027 at the top, a switch button to step through them, no colour at all.
 // widget.json: "updates": [{"kind": "clock", "origin": "inferred", "every": 1440}]
 // look: {"level":3,"style":"Year lane","move":"lane","archetype":"headline"}
 const M = Modifier, P = ColorProvider, { Normal, Medium, SemiBold, Bold } = FontWeight;
-const K = { ground: P("#0B0B0D", "#070709"), ink: P("#FAFAFB", "#F4F4F6"), soft: P("#A8A8AF", "#9C9CA4"), muted: P("#86868F", "#7C7C85"), box: P("#1E1E23", "#1A1A1F"), line: P("#4A4A52", "#3E3E46"), accent: P("#FF6A3D", "#FF7A4F"), onAccent: P("#1A0B04", "#180A03"), track: P("#2A2A2F", "#232327") };
+const K = { ground: P("#0B0B0D", "#070709"), ink: P("#FAFAFB", "#F4F4F6"), soft: P("#A8A8AF", "#9C9CA4"), muted: P("#86868F", "#7C7C85"), box: P("#1E1E23", "#1A1A1F"), line: P("#4A4A52", "#3E3E46"), accent: P("#FAFAFB", "#F4F4F6"), onAccent: P("#0B0B0D", "#070709"), track: P("#2A2A2F", "#232327") };
 
 // from start.js, as they are
 const edge = ctx => (ctx.width < 150 || ctx.height < 130 ? 16 : 20);
@@ -102,7 +102,7 @@ widget = {
     const keys = m => n
       ? LazyVerticalGrid(m, { columns: GridCells.Adaptive(CELL), horizontalArrangement: Arrangement.spacedBy(6), verticalArrangement: Arrangement.spacedBy(6) },
         itemsIndexed(ls, { key: (idx, o) => o.id }, (idx, o) => Box(M.height(CELL).background(idx === i ? K.accent : K.box, RoundedCornerShape(10)).semantics({ contentDescription: "Line " + pad(idx + 1, 2) + (idx === i ? ", showing" : "") }), { contentAlignment: Alignment.Center },
-          say(pad(idx + 1, 2), 13, Medium, idx === i ? K.onAccent : K.soft, M, { fontFeatureSettings: "tnum" }))))
+          say(pad(idx + 1, 2), 13, idx === i ? SemiBold : Medium, idx === i ? K.onAccent : K.soft, M, { fontFeatureSettings: "tnum" }))))
       : well(K, m, { verticalArrangement: Arrangement.Center, horizontalAlignment: Alignment.CenterHorizontally },
         tile(K, "quote"), Spacer(M.height(10)), say("Your index is empty", 15, Normal, K.soft, M.fillMaxWidth(), { maxLines: 2, textAlign: TextAlign.Center }));
 
