@@ -1,0 +1,25 @@
+{"harness": "2.0", "platform": "android",
+  "name": "Index 2027",
+  "prompt": "A sleek, cutting-edge widget with a strong focus on 2027, clean with no data of mine in it, so any user can enter their affirmations one by one and get them back as they change over time, with a little numbering. Change: I want it to look like a black thing and black and sleek, you know, and like 2027 at the top. I want, when I look at it, I feel like, you know what I mean? Like, it feels like very, makes you focus even when you're distracted. Yeah, and I don't know where should I like put and register all the affirmations that I told you, because I need a button and things to like write, save my my affirmations, and then it runs every day and I can just read them in a switch button like Instagram carousel.",
+  "look": {
+    "level": 3,
+    "style": "Year lane",
+    "move": "lane",
+    "idea": "Today's line, and how far into 2027 today stands",
+    "hero": "the line of the day, Bold, as large as the cell allows",
+    "archetype": "headline",
+    "palette": "black ground, near-black box, one signal orange on the lane and the add disc",
+    "type": "default, the year and the line Bold, the numbers Medium"
+  },
+  "input": {
+    "action": "add",
+    "hint": "Write one line",
+    "sample": "I begin before I feel ready",
+    "share": true
+  },
+  "hosts": [],
+  "connector": null,
+  "updates": [
+    { "kind": "clock", "origin": "inferred", "every": 1440 }
+  ]
+}
